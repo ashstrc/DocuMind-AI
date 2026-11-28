@@ -1,0 +1,38 @@
+.venv/
+__pycache__/
+.streamlit/secrets.toml
+
+# Python
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private documents and storage
+*.pdf
+data/
+uploads/
+*.db
+*.sqlite3
+*.faiss
+
+# AI model weights
+*.gguf
+*.safetensors
+models/
+
+# Build artifacts
+build/
+dist/
+site/
+*.zip
+
+# Editors
+.vscode/
+.idea/
