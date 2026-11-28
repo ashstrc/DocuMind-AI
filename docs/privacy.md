@@ -7,3 +7,8 @@ Initial model downloads require network access. Do not expose the unauthenticate
 OCR can miss text, retrieval may provide partial coverage, and generated answers can be inaccurate even with citations. Verify important claims against the original document. Browser performance depends on hardware and model choice. The V4.8 build occupies about 40 MB before compression and excludes downloaded model weights.
 
 The project is experimental and has not undergone a comprehensive security audit.
+
+
+## Android V5.8 testing beta
+
+See the [Android beta guide](android.md) and [engineering history](development/android-v5.md) for setup, observed results and outstanding limitations.

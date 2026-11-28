@@ -54,3 +54,16 @@ node_modules/
 extension/dist/
 extension/.vite/
 *.zip
+
+# Android generated files
+android/.gradle/
+android/.kotlin/
+android/**/.cxx/
+android/**/build/
+android/local.properties
+android/vendor/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.gguf

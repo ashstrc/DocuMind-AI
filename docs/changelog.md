@@ -30,3 +30,8 @@ Added English OCR fallback, installed-model discovery, document statistics, cove
 Initial local PDF RAG, FAISS retrieval, Ollama generation and source passage display.
 
 Early release history is reconstructed from preserved source snapshots; Git commit timestamps represent reconstruction, not original development dates.
+
+
+## Android V5.8 testing beta
+
+See the [Android beta guide](android.md) and [engineering history](development/android-v5.md) for setup, observed results and outstanding limitations.
