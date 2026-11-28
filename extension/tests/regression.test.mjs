@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chunks,search} from '../src/search.ts';
+const docs=[{file:{name:'resume.pdf'},pages:[{number:1,text:'Python Java education',words:3}]},{file:{name:'certificate.pdf'},pages:[{number:1,text:'Data science course',words:3}]}];
+test('empty pages produce no passages',()=>assert.deepEqual(chunks([{file:{name:'scan.pdf'},pages:[{number:1,text:'',words:0}]}]),[]));
+test('source filename and page preserved',()=>assert.deepEqual(chunks(docs)[0],{name:'resume.pdf',page:1,text:'Python Java education'}));
+test('keyword search finds correct document',()=>assert.equal(search(chunks(docs),'PYTHON')[0].name,'resume.pdf'));
+test('unmatched query abstains',()=>assert.deepEqual(search(chunks(docs),'astronomy'),[]));
+test('empty corpus safe',()=>assert.deepEqual(search([],'python'),[]));
+test('long pages chunk with overlap',()=>{const text=Array.from({length:200},(_,i)=>`w${i}`).join(' ');const c=chunks([{file:{name:'long.pdf'},pages:[{number:2,text,words:200}]}]);assert.equal(c.length,2);assert.equal(c[1].text.split(' ')[0],'w140');assert.equal(c[1].page,2);});
+test('retrieval bounded to eight passages',()=>assert.equal(search(Array.from({length:12},(_,i)=>({name:`${i}.pdf`,page:1,text:'python'})),'python').length,8));
+test('manifest has no broad site access or unsafe eval',()=>{const m=JSON.parse(readFileSync(new URL('../public/manifest.json',import.meta.url)));assert.equal(m.manifest_version,3);assert.ok(!m.host_permissions.includes('<all_urls>'));assert.ok(!m.content_security_policy.extension_pages.includes("'unsafe-eval'"));assert.ok(!m.permissions?.includes('tabs'));});

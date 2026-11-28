@@ -1,0 +1,2 @@
+# V4.0 browser foundation
+Build with `npm install && npm run build`. Load `dist/` as an unpacked extension in a Chromium browser. The popup supports temporary PDF selection and clearing. No PDF extraction, persistent storage or AI inference is implemented yet. No extension permissions or network access are requested. The Python application is unchanged. File selection is lost when the popup closes.
