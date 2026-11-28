@@ -1,14 +1,20 @@
 # Roadmap
 
-| Phase | Scope | Status |
-|---|---|---|
-| V1 | Local PDF RAG | Historical snapshot |
-| V2 | OCR, model discovery, coverage-aware retrieval | Prototype tested qualitatively |
-| V3 | Modular engine, hybrid retrieval, evaluation, FastAPI and Swagger | In development |
-| V4 | Independent browser extension | Planned |
-| V5 | Lightweight Android application | Planned |
-| V6 | Desktop workspace | Planned |
-| V7 | Optional AI gateway and n8n | Deferred |
-| V8 | Optional hardware hub | Deferred |
+| Phase | Status |
+|---|---|
+| V1 | Released |
+| V2 | Published stable |
+| V3.0–3.2 | Modular and structured intelligence; V3.2 published preview |
+| V3.3 | Hybrid retrieval implemented |
+| V3.4 | Document awareness implemented |
+| V3.5 | Persistence tested |
+| V3.6 | API integration tested |
+| V3.7 | Local regression and synthetic benchmarks passed |
+| V3.8 | Release candidate; CI and publication pending |
+| V4 | Independent browser extension planned |
+| V5 | Independent Android planned |
+| V6 | Desktop planned |
+| V7 | Gateway and n8n deferred |
+| V8 | Hardware deferred |
 
-Current budget: zero additional spending. No paid cloud services or hardware are required for V3.
+Budget: zero additional spending.

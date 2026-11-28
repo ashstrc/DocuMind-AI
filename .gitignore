@@ -40,3 +40,11 @@ site/
 # Historical local backups
 /app_v1.py
 /app_v2.py
+
+# Temporary upgrade installer
+/install_v32.py
+
+# Temporary upgrade installers
+/install_v33.py
+/install_v34.py
+/install_v38.py
