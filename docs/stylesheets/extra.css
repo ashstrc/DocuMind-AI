@@ -1,0 +1,7 @@
+[data-md-color-scheme="slate"] { --md-default-bg-color: #0b1220; --md-default-fg-color: #e2e8f0; --md-default-fg-color--light: #a8b8cc; --md-primary-fg-color: #123044; --md-accent-fg-color: #2dd4bf; --md-typeset-a-color: #5eead4; }
+.md-header__source .md-source__facts { display:none; }
+.dm-hero { padding: 2rem 1.5rem; border-radius: 1rem; background: linear-gradient(120deg,#102a43,#134e4a); color:#f8fafc; margin-bottom:1.5rem; }
+.dm-hero h1 { color:white; font-weight:700; margin: .4rem 0 1rem; font-size:2rem; }
+.dm-hero a { color:#99f6e4 !important; }
+.md-typeset .grid.cards > ul > li { border-radius:.75rem; padding:1rem; }
+.dm-kicker { font-size:.65rem; letter-spacing:.12em; color:#99f6e4; font-weight:700; }

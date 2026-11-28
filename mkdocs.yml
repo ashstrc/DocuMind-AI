@@ -1,43 +1,75 @@
-site_name: DocuMind AI
+site_name: DocuMind AI · V4.8 Preview
+site_url: https://ashstrc.github.io/DocuMind-AI/
 repo_url: https://github.com/ashstrc/DocuMind-AI
+repo_name: ashstrc/DocuMind-AI
 theme:
   name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+  palette:
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  icon:
+    logo: material/file-document-outline
+extra_css:
+  - stylesheets/extra.css
 markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-
 nav:
-  - Browser testing and release:
-      - V4.7 Regression testing: development/browser/v4.7.md
-      - V4.8 Final release: development/browser/v4.8.md
-  - Home: index.md
-  - Architecture: architecture.md
-  - Browser extension: browser.md
-  - Python API: api.md
+  - Overview: index.md
+  - Products:
+      - Getting started: getting-started.md
+      - Browser extension: browser.md
+      - Python API: api.md
+  - Engineering:
+      - Architecture: architecture.md
+      - Security and privacy: privacy.md
+      - Evaluation: experiments/v3.2-evaluation.md
+      - Local-first decision: decisions/001-local-first.md
+  - Development history:
+      - V1 Foundation: development/v1.md
+      - V2 OCR and retrieval: development/v2.md
+      - V3 Intelligence engine:
+          - V3.0 Modular engine: development/v3.md
+          - V3.2 Structured intelligence: development/v3.2.md
+          - V3.3 Hybrid retrieval: development/v3.3.md
+          - V3.4 Document awareness: development/v3.4.md
+          - V3.5 Persistence: development/v3.5.md
+          - V3.6 API: development/v3.6.md
+          - V3.7 Testing: development/v3.7.md
+          - V3.8 Release candidate: development/v3.8.md
+      - V4 Browser extension:
+          - V4.0–4.1 Foundation: development/browser/foundation.md
+          - V4.2 Search and storage: development/browser/v4.2.md
+          - V4.3 Local AI: development/browser/v4.3.md
+          - V4.3-QUALITY Quality mode: development/browser/v4.3-quality.md
+          - V4.4 OCR: development/browser/v4.4.md
+          - V4.5 Workspaces: development/browser/v4.5.md
+          - V4.6 Performance: development/browser/v4.6.md
+          - V4.7 Regression testing: development/browser/v4.7.md
+          - V4.8 Release: development/browser/v4.8.md
+          - V4.7 Engineering notes: development/v4.7-browser.md
+          - V4.8 Engineering notes: development/v4.8-browser.md
   - Roadmap: roadmap.md
   - Changelog: changelog.md
-  - Development history:
-      - V1: development/v1.md
-      - V2: development/v2.md
-      - V3: development/v3.md
-      - V3.2: development/v3.2.md
-      - V3.3: development/v3.3.md
-      - V3.4: development/v3.4.md
-      - V3.5: development/v3.5.md
-      - V3.6: development/v3.6.md
-      - V3.7: development/v3.7.md
-      - V3.8: development/v3.8.md
-      - V4.0–4.1: development/browser/foundation.md
-      - V4.2: development/browser/v4.2.md
-      - V4.3: development/browser/v4.3.md
-      - V4.3 quality mode: development/browser/v4.3-quality.md
-      - V4.4: development/browser/v4.4.md
-      - V4.5: development/browser/v4.5.md
-      - V4.6: development/browser/v4.6.md
-      - V4.7: development/v4.7-browser.md
-      - V4.8: development/v4.8-browser.md
-  - Evaluation: experiments/v3.2-evaluation.md
-  - Local-first decision: decisions/001-local-first.md

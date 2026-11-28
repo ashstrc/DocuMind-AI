@@ -73,3 +73,16 @@ Streamlit and FastAPI share the core engine and SQLite workspace format. Use one
 The preceding Python architecture describes V3.8. The browser client is independent: PDF.js extracts pages, Tesseract.js provides English OCR, BM25 ranks local passages, IndexedDB persists workspaces and conversations, and WebLLM uses WebGPU for local model inference. No Python API is required. Model downloads require network access.
 
 See [browser installation and limitations](browser.md).
+
+
+## Browser processing flow
+
+```mermaid
+flowchart LR
+ A[PDF upload] --> B[PDF.js extraction]
+ B --> C[Optional English OCR]
+ C --> D[Passages and IndexedDB]
+ D --> E[BM25 retrieval]
+ E --> F[WebLLM / WebGPU]
+ F --> G[Answer and sources]
+```
