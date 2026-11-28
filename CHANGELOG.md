@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased — V3
-Planned modular architecture, intent routing and independent document analysis. Runtime validation pending.
+## Unreleased — V3.3
+Planned hybrid retrieval, document filtering and QA citation improvements; not implemented.
+
+## v3.2.0-alpha.1 — 2026-11-28
+Modular engine, structured per-document JSON analysis, deterministic comparison rendering, bounded coverage, reference membership checks, one validation retry and output-length detection. Four mocked tests passed locally. Live smoke tests: three structural passes and two partial passes. QA citation reliability and document scope remain open issues. See [evaluation](docs/experiments/v3.2-evaluation.md).
+
+## Initial V3 experiment (not separately released)
+Modular processing and independent document analysis followed by synthesis. Live testing exposed passage/document confusion, truncated responses and invalid citations, motivating V3.2.
 
 ## v2.0.0
 Added English OCR fallback, installed-model discovery, document statistics, coverage-aware retrieval and limited conversation context. Comparison completeness remains a known issue.
