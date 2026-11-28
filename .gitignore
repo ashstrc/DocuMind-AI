@@ -48,3 +48,9 @@ site/
 /install_v33.py
 /install_v34.py
 /install_v38.py
+
+# Browser extension generated files
+node_modules/
+extension/dist/
+extension/.vite/
+*.zip

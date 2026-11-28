@@ -1,0 +1,5 @@
+import type {Page} from './pdf';
+export type Chunk={name:string;page:number;text:string};
+const tokens=(s:string)=>s.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
+export function chunks(docs:{file:File;pages?:Page[]}[]):Chunk[]{return docs.flatMap(d=>(d.pages??[]).flatMap(p=>{const w=p.text.trim().split(/\s+/);const out:Chunk[]=[];if(!p.text.trim())return out;for(let i=0;i<w.length;i+=140){out.push({name:d.file.name,page:p.number,text:w.slice(i,i+180).join(' ')});if(i+180>=w.length)break;}return out;}));}
+export function search(c:Chunk[],query:string){const q=[...new Set(tokens(query))];const ts:string[][]=c.map(x=>tokens(x.text));const avg=ts.reduce((s,t)=>s+t.length,0)/Math.max(1,c.length)||1;const df=q.map(w=>ts.filter(t=>t.includes(w)).length);return c.map((x,i)=>({...x,score:q.reduce((s,w,j)=>{const f=ts[i].filter(t=>t===w).length;return s+Math.log(1+(c.length-df[j]+.5)/(df[j]+.5))*f*2.2/(f+1.2*(.25+.75*ts[i].length/avg));},0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);}

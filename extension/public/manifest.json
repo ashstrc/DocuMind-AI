@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "DocuMind AI",
+  "version": "4.8.0",
+  "description": "Local PDF search, OCR and experimental browser AI",
+  "action": {
+    "default_title": "Open DocuMind AI"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://*.huggingface.co/*",
+    "https://*.hf.co/*",
+    "https://raw.githubusercontent.com/*"
+  ]
+}
