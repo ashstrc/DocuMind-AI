@@ -18,3 +18,8 @@
 | V8 | Hardware deferred |
 
 Budget: zero additional spending.
+
+
+## Android V5.8 testing beta
+
+See the [Android beta guide](android.md) and [engineering history](development/android-v5.md) for setup, observed results and outstanding limitations.

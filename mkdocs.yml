@@ -1,4 +1,4 @@
-site_name: DocuMind AI · V4.8 Preview
+site_name: DocuMind AI · V5.8 Beta
 site_url: https://ashstrc.github.io/DocuMind-AI/
 repo_url: https://github.com/ashstrc/DocuMind-AI
 repo_name: ashstrc/DocuMind-AI
@@ -41,6 +41,7 @@ nav:
   - Products:
       - Getting started: getting-started.md
       - Browser extension: browser.md
+      - Android beta: android.md
       - Python API: api.md
   - Engineering:
       - Architecture: architecture.md
@@ -71,5 +72,6 @@ nav:
           - V4.8 Release: development/browser/v4.8.md
           - V4.7 Engineering notes: development/v4.7-browser.md
           - V4.8 Engineering notes: development/v4.8-browser.md
+      - V5 Android: development/android-v5.md
   - Roadmap: roadmap.md
   - Changelog: changelog.md

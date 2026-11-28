@@ -1,7 +1,7 @@
 # DocuMind AI
 
 <div class="dm-hero" markdown>
-<span class="dm-kicker">LOCAL-FIRST DOCUMENT INTELLIGENCE · V4.8 PREVIEW</span>
+<span class="dm-kicker">LOCAL-FIRST DOCUMENT INTELLIGENCE · V5.8 BETA</span>
 
 # Your documents. Your AI. Your privacy.
 
@@ -26,11 +26,11 @@ Analyze PDFs with local retrieval, OCR and AI. Choose a standalone browser works
 
     [Get started](getting-started.md) · [API reference](api.md)
 
-- **Android · V5 planned**
+- **Android · V5.8 testing beta**
 
-    Native mobile document intelligence is the next development phase.
+    Standalone Android scanning, OCR, local retrieval and optional on-device AI.
 
-    [Roadmap](roadmap.md)
+    [Android beta guide](android.md)
 
 </div>
 

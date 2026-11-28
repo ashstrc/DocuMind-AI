@@ -16,3 +16,8 @@ ollama pull qwen2.5:3b
 ```
 
 For the API, stop Streamlit first and follow the [API reference](api.md).
+
+
+## Android V5.8 testing beta
+
+See the [Android beta guide](android.md) and [engineering history](development/android-v5.md) for setup, observed results and outstanding limitations.
