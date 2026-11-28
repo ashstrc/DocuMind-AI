@@ -1,27 +1,27 @@
 # DocuMind AI
-Local PDF question answering using retrieval-augmented generation (RAG).
 
-## Setup
-Python 3.11 or 3.12 recommended. Install Ollama separately.
+Local-first PDF intelligence using retrieval-augmented generation (RAG), OCR and Ollama. The current V2 prototype runs in Streamlit; V3 is under development.
+
+## Quick start
+Use Python 3.11 or 3.12, install Ollama and Tesseract with English language data, then run:
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-ollama pull qwen2.5:1.5b
+ollama pull qwen2.5:3b
 streamlit run app.py
 ```
-Run `ollama serve` in another terminal if the server is not already running.
-The first embedding model download requires internet access. Subsequent inference is local.
+Start `ollama serve` separately if the service is not running. Initial model downloads require internet. Document inference uses the local Ollama endpoint.
 
-## Architecture
-PDF extraction → overlapping word chunks → normalized MiniLM embeddings → FAISS cosine-similarity retrieval → Ollama generation → numbered evidence with document/page metadata.
-
-## Evaluation checklist
-- Ask a question with a known answer and verify the cited passage.
-- Upload two PDFs and verify source filenames and pages.
-- Ask an unrelated question and check abstention.
-- Replace uploaded documents and verify old context is cleared.
+## Engineering journey
+- [V1: RAG foundation](docs/development/v1.md)
+- [V2: OCR and document coverage](docs/development/v2.md)
+- [V3: modular intelligence](docs/development/v3.md)
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Architecture decisions](docs/decisions/001-local-first.md)
+- [Changelog](CHANGELOG.md)
 
 ## Limitations
-Text-based PDFs only; no OCR. Chat history is displayed but follow-up questions are retrieved independently. Similarity scores are not calibrated confidence. The retrieval threshold is heuristic and generated citations require verification. No benchmark accuracy is claimed.
+Generated citations require human verification. Similarity scores are not calibrated confidence. V2 may omit documents in comparisons. No benchmark accuracy is claimed. Do not upload sensitive documents to a public repository. Swagger and mobile/browser clients are planned, not available yet.
