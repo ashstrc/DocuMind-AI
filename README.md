@@ -1,8 +1,12 @@
 # DocuMind AI
 
-Local-first PDF intelligence with hybrid retrieval, OCR, persistent workspaces and local Ollama inference. V3.8 is a release candidate; V2 remains the published stable release until promotion.
+**Project V4.8 — browser extension prerelease.** A local-first document intelligence project with two independent clients: the V3.8 Python RAG engine and the V4.8 browser extension. V2 remains the published stable release.
 
-## Quick start
+- [Browser extension installation](docs/browser.md)
+- [V4.8 release](https://github.com/ashstrc/DocuMind-AI/releases/tag/v4.8.0)
+- [Engineering documentation](https://ashstrc.github.io/DocuMind-AI/)
+
+## Python engine V3.8 quick start
 
 Install Python 3.12, uv, Ollama and Tesseract with English language data. Start Ollama separately if needed.
 
@@ -40,4 +44,4 @@ V3.7 local run: 23/23 regression tests; 3/3 synthetic expected phrases; 2/2 rele
 
 ## Limitations and privacy
 
-Initial model downloads and default Swagger assets need internet. Workspaces contain private plaintext data. Do not expose the unauthenticated API publicly or run concurrent Streamlit/API writers. OCR can miss text; citations require human verification. Long documents may receive partial coverage. Never commit private documents or databases. Browser and Android clients are planned.
+Initial model downloads and default Swagger assets need internet. Workspaces contain private plaintext data. Do not expose the unauthenticated API publicly or run concurrent Streamlit/API writers. OCR can miss text; citations require human verification. Long documents may receive partial coverage. Never commit private documents or databases. The browser extension is available as a prerelease; Android is planned.

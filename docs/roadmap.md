@@ -10,8 +10,8 @@
 | V3.5 | Persistence tested |
 | V3.6 | API integration tested |
 | V3.7 | Local regression and synthetic benchmarks passed |
-| V3.8 | Release candidate; CI and publication pending |
-| V4 | Independent browser extension planned |
+| V3.8 | Engine implementation complete; merged into main |
+| V4 | V4.8 prerelease published; standalone browser extension |
 | V5 | Independent Android planned |
 | V6 | Desktop planned |
 | V7 | Gateway and n8n deferred |

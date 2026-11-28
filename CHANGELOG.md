@@ -1,5 +1,13 @@
 # Changelog
 
+## V4.8.0 — 2026-11-28 (prerelease)
+
+- Standalone browser extension with PDF extraction, English OCR, BM25, persistent workspaces, WebGPU inference and response caching.
+- Nine browser regression tests passed; four pull-request CI checks passed.
+- Published installable ZIP and preserved stable/v4.8 branch.
+- Known limitations: OCR and answer reliability, model download size, inference latency and incomplete security validation.
+
+
 ## V3.8 — release candidate
 
 - V3.3: hybrid BM25/FAISS retrieval and scope filtering.

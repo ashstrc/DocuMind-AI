@@ -8,3 +8,36 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Browser testing and release:
+      - V4.7 Regression testing: development/browser/v4.7.md
+      - V4.8 Final release: development/browser/v4.8.md
+  - Home: index.md
+  - Architecture: architecture.md
+  - Browser extension: browser.md
+  - Python API: api.md
+  - Roadmap: roadmap.md
+  - Changelog: changelog.md
+  - Development history:
+      - V1: development/v1.md
+      - V2: development/v2.md
+      - V3: development/v3.md
+      - V3.2: development/v3.2.md
+      - V3.3: development/v3.3.md
+      - V3.4: development/v3.4.md
+      - V3.5: development/v3.5.md
+      - V3.6: development/v3.6.md
+      - V3.7: development/v3.7.md
+      - V3.8: development/v3.8.md
+      - V4.0–4.1: development/browser/foundation.md
+      - V4.2: development/browser/v4.2.md
+      - V4.3: development/browser/v4.3.md
+      - V4.3 quality mode: development/browser/v4.3-quality.md
+      - V4.4: development/browser/v4.4.md
+      - V4.5: development/browser/v4.5.md
+      - V4.6: development/browser/v4.6.md
+      - V4.7: development/v4.7-browser.md
+      - V4.8: development/v4.8-browser.md
+  - Evaluation: experiments/v3.2-evaluation.md
+  - Local-first decision: decisions/001-local-first.md

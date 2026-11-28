@@ -67,3 +67,9 @@ BM25 and semantic retrieval with reciprocal rank fusion, document scope filterin
 ## V3.8 current architecture
 
 Streamlit and FastAPI share the core engine and SQLite workspace format. Use one writer at a time. BM25 and FAISS ranks are fused for scoped QA; structured Ollama responses are validated for reference membership. Comparison uses bounded per-document coverage. SQLite stores plaintext extracted text, vectors and chat. API is loopback-only and unauthenticated.
+
+## V4.8 standalone browser architecture
+
+The preceding Python architecture describes V3.8. The browser client is independent: PDF.js extracts pages, Tesseract.js provides English OCR, BM25 ranks local passages, IndexedDB persists workspaces and conversations, and WebLLM uses WebGPU for local model inference. No Python API is required. Model downloads require network access.
+
+See [browser installation and limitations](browser.md).
