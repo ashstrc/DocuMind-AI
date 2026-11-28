@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased — V3.3
-Planned hybrid retrieval, document filtering and QA citation improvements; not implemented.
+## V3.8 — release candidate
+
+- V3.3: hybrid BM25/FAISS retrieval and scope filtering.
+- V3.4: page metadata, OCR diagnostics and answer validation.
+- V3.5: SQLite workspaces and structured QA.
+- V3.6: local FastAPI, Swagger and ReDoc.
+- V3.7: 23 passing local tests and three synthetic benchmark cases.
+- V3.8: version alignment, PDF import modernization and documentation site.
 
 ## v3.2.0-alpha.1 — 2026-11-28
 Modular engine, structured per-document JSON analysis, deterministic comparison rendering, bounded coverage, reference membership checks, one validation retry and output-length detection. Four mocked tests passed locally. Live smoke tests: three structural passes and two partial passes. QA citation reliability and document scope remain open issues. See [evaluation](docs/experiments/v3.2-evaluation.md).

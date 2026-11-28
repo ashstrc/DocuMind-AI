@@ -63,3 +63,7 @@ Comparison uses up to 2400 words per document, with type, purpose and focus fiel
 ## Proposed V3.3
 
 BM25 and semantic retrieval with reciprocal rank fusion, document scope filtering before ranking, improved follow-up handling and citation repair. These are targets, not implemented features. See [roadmap](roadmap.md) and [evaluation](experiments/v3.2-evaluation.md).
+
+## V3.8 current architecture
+
+Streamlit and FastAPI share the core engine and SQLite workspace format. Use one writer at a time. BM25 and FAISS ranks are fused for scoped QA; structured Ollama responses are validated for reference membership. Comparison uses bounded per-document coverage. SQLite stores plaintext extracted text, vectors and chat. API is loopback-only and unauthenticated.

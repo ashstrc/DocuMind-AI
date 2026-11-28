@@ -43,3 +43,8 @@ site/
 
 # Temporary upgrade installer
 /install_v32.py
+
+# Temporary upgrade installers
+/install_v33.py
+/install_v34.py
+/install_v38.py

@@ -61,15 +61,39 @@ def coverage(question,chunks,stats,model,intent):
         for i,name,f,status in rows: lines += [f'### D{i}: {clean(name)}',f'- Type: {f["type"]}',f'- Purpose: {f["purpose"]}',f'- Focus: {f["focus"]}',f'- Coverage: {status}','']
     return '\n'.join(lines),hits
 
+from .hybrid import retrieve, scope
+from .validation import meaningful
+
+
 def answer(question,chunks,index,model,history,encoder,stats):
+    if re.search(r"\b(how many pages|page count|number of pages)\b", question, re.I):
+        selected=scope(question,chunks)
+        records=[s for s in stats if s["document"] in selected]
+        if records:
+            return "PDF metadata (not inferred from text):\n\n"+"\n".join(f'- {clean(s["document"])}: {s["pages"]} pages' for s in records), []
     intent=route(question)
-    if intent in ('compare','summary'): return coverage(question,chunks,stats,model,intent)
+    if intent in ('compare','summary'):
+        return coverage(question,chunks,stats,model,intent)
     previous=[m['text'] for m in history if m['role']=='user'][-1:]
-    query=' '.join(previous+[question]) if len(question.split())<9 else question
-    q=np.asarray(encoder.encode([query],normalize_embeddings=True),dtype='float32')
-    scores,ids=index.search(q,min(6,len(chunks)))
-    hits=[(chunks[int(i)],float(s)) for i,s in zip(ids[0],scores[0]) if i>=0 and s>=.25]
-    if not hits: return 'No sufficiently relevant evidence found. Try a more specific question.',[]
-    prior='\n'.join(f'{m["role"]}: {m["text"][:1000]}' for m in history[-4:])
-    result=generate(model,SYSTEM+' Cite evidence using [number].',f'History (interpretation only): {prior}\nEvidence:\n'+ '\n\n'.join(f'[{j}] File: {c[0]} | Page {c[1]}\n{c[2]}' for j,(c,s) in enumerate(hits,1))+'\nQuestion: '+question)
-    return citation_note(result,set(range(1,len(hits)+1))),hits
+    followup=bool(re.match(r'^(and\b|what about\b|how about\b|why\??$|explain that\b)',question.strip(),re.I))
+    query=' '.join(previous+[question]) if followup else question
+    hits,names=retrieve(query,query,chunks,index,encoder)
+    if not hits:
+        return 'No sufficiently relevant evidence found in the selected document scope.',[]
+    context='\n\n'.join(f'[{j}] File: {c[0]} | Page {c[1]}\n{c[2]}' for j,(c,s) in enumerate(hits,1))
+    system=SYSTEM+' Cite evidence using [number]. If information is missing, say it was not found in the retrieved excerpts; never claim absence across entire files.'
+    prompt=f'Question: {question}\nSearch context: {query}\nEvidence:\n{context}'
+    allowed = set(range(1,len(hits)+1))
+    schema = {"type":"object","properties":{"answer":{"type":"string"},"refs":{"type":"array","items":{"type":"integer"}}},"required":["answer","refs"]}
+    prompt += "\nReturn JSON containing a concise answer and supporting evidence IDs in refs. Consolidate repeated facts. Do not include citation markers inside answer."
+    for attempt in range(2):
+        try:
+            obj = json.loads(generate(model,system,prompt,schema=schema,limit=1200))
+            text,refs = obj["answer"],obj["refs"]
+            if isinstance(text,str) and meaningful(text) and isinstance(refs,list) and refs and all(type(n) is int and n in allowed for n in refs):
+                text = re.sub(r"\[\d+\]","",text).strip()
+                return text+" "+" ".join(f"[{n}]" for n in sorted(set(refs))),hits
+        except (ValueError,KeyError,TypeError):
+            pass
+        prompt += "\nRetry with a meaningful answer and valid supporting evidence IDs."
+    return "Unable to produce a validated answer. Review the retrieved excerpts below.",hits
