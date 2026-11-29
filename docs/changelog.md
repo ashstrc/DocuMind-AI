@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.8.0-beta — 2026-11-29
+
+- Published standalone Android testing APK with scanner, OCR, local AI and encrypted workspaces.
+- APK size 81.48 MiB; documentation, browser and existing regression workflows passed. Android-specific final verification remains pending.
+- [Release](https://github.com/ashstrc/DocuMind-AI/releases/tag/v5.8.0-beta) · [Engineering history](development/android-v5.md)
+
 ## V4.8.0 — 2026-11-28 (prerelease)
 
 - Standalone browser extension with PDF extraction, English OCR, BM25, persistent workspaces, WebGPU inference and response caching.

@@ -1,7 +1,10 @@
 # DocuMind AI
 
-**Project V4.8 — browser extension prerelease.** A local-first document intelligence project with two independent clients: the V3.8 Python RAG engine and the V4.8 browser extension. V2 remains the published stable release.
+**Project V5.8 — Android testing beta.** A local-first document intelligence project with three independent implementations: the V3.8 Python RAG engine, V4.8 browser extension and V5.8 Android app. V2 remains the published stable release.
 
+- [Android beta download](https://github.com/ashstrc/DocuMind-AI/releases/tag/v5.8.0-beta)
+- [Android user guide](docs/android.md)
+- [Android build instructions](android/README.md)
 - [Browser extension installation](docs/browser.md)
 - [V4.8 release](https://github.com/ashstrc/DocuMind-AI/releases/tag/v4.8.0)
 - [Engineering documentation](https://ashstrc.github.io/DocuMind-AI/)
@@ -44,4 +47,4 @@ V3.7 local run: 23/23 regression tests; 3/3 synthetic expected phrases; 2/2 rele
 
 ## Limitations and privacy
 
-Initial model downloads and default Swagger assets need internet. Workspaces contain private plaintext data. Do not expose the unauthenticated API publicly or run concurrent Streamlit/API writers. OCR can miss text; citations require human verification. Long documents may receive partial coverage. Never commit private documents or databases. The browser extension is available as a prerelease; Android is planned.
+Initial model downloads and default Swagger assets need internet. Python workspaces contain private plaintext data. Do not expose the unauthenticated API publicly or run concurrent Streamlit/API writers. OCR can miss text; citations require human verification. Long documents may receive partial coverage. Never commit private documents or databases. The browser and Android builds are prereleases. Android uses encrypted local document and chat storage, but is not security-audited. Use non-sensitive beta test documents. V6 desktop is planned, Linux first.

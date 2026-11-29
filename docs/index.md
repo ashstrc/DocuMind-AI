@@ -5,7 +5,7 @@
 
 # Your documents. Your AI. Your privacy.
 
-Analyze PDFs with local retrieval, OCR and AI. Choose a standalone browser workspace or the Python intelligence engine.
+Analyze PDFs with local retrieval, OCR and AI. Choose the standalone Android app, browser workspace or Python intelligence engine.
 
 [Get started](getting-started.md){ .md-button .md-button--primary } [Architecture](architecture.md){ .md-button }
 </div>
@@ -44,6 +44,6 @@ These are regression and smoke checks, not general accuracy or security guarante
 
 ## Releases
 
-[V4.8 browser preview](https://github.com/ashstrc/DocuMind-AI/releases/tag/v4.8.0) · [All releases](https://github.com/ashstrc/DocuMind-AI/releases)
+[V5.8 Android beta](https://github.com/ashstrc/DocuMind-AI/releases/tag/v5.8.0-beta) · [V4.8 browser preview](https://github.com/ashstrc/DocuMind-AI/releases/tag/v4.8.0) · [All releases](https://github.com/ashstrc/DocuMind-AI/releases)
 
-V2 remains the published stable release. V4.8 is experimental; see [privacy and limitations](privacy.md).
+V2 remains the published stable release. V4.8 and V5.8 are experimental; see [privacy and limitations](privacy.md).
