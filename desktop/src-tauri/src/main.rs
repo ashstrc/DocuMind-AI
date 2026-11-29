@@ -1,4 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+use std::io::Read as _; use tauri::Emitter as _;
 #[derive(serde::Serialize)]
 struct Diagnostics { os: String, arch: String, threads: usize, session: String, memory_mib: Option<u64> }
 #[tauri::command]
@@ -42,7 +43,7 @@ async fn retrieve_local(request: String) -> Result<String,String> {
 }
 
 #[tauri::command]
-async fn native_model(mode:String, action:String, prompt:Option<String>) -> Result<String,String> {
+async fn native_model(mode:String, action:String, prompt:Option<String>, window:tauri::Window, request_id:Option<String>, import_path:Option<String>) -> Result<String,String> {
     tauri::async_runtime::spawn_blocking(move || {
         use std::process::{Command,Stdio};
         let root=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -53,6 +54,21 @@ async fn native_model(mode:String, action:String, prompt:Option<String>) -> Resu
         let file=dir.join(&name);
         let valid=|| {use std::io::Read; let mut magic=[0;4]; std::fs::File::open(&file).and_then(|mut f|f.read_exact(&mut magic)).is_ok() && magic==*b"GGUF"};
         if action=="status" {return Ok(if valid(){"Installed"}else{"Not installed"}.into());}
+        if action=="import" {
+            let source=std::path::PathBuf::from(import_path.ok_or("Missing path")?);
+            let mut input=std::fs::File::open(source).map_err(|e|e.to_string())?;
+            let mut magic=[0;4]; input.read_exact(&mut magic).map_err(|e|e.to_string())?;
+            if magic!=*b"GGUF" || input.metadata().map_err(|e|e.to_string())?.len()<100_000_000 {return Err("Invalid model file".into());}
+            if valid(){return Err("Model already installed".into());}
+            std::fs::create_dir_all(&dir).map_err(|e|e.to_string())?;
+            let temp=dir.join(format!("{}.import",name));
+            use std::io::Seek; input.rewind().map_err(|e|e.to_string())?;
+            let mut dest=std::fs::OpenOptions::new().write(true).create_new(true).open(&temp).map_err(|e|e.to_string())?;
+            let copied=std::io::copy(&mut input,&mut dest).and_then(|_|dest.sync_all()); drop(dest);
+            if let Err(e)=copied {let _=std::fs::remove_file(&temp);return Err(e.to_string());}
+            std::fs::hard_link(&temp,&file).map_err(|e|e.to_string())?; let _=std::fs::remove_file(temp);
+            return Ok("Installed".into());
+        }
         if action=="download" {
             static DOWNLOAD:std::sync::Mutex<()>=std::sync::Mutex::new(());
             let _guard=DOWNLOAD.try_lock().map_err(|_|"Another download is running")?;
@@ -62,7 +78,9 @@ async fn native_model(mode:String, action:String, prompt:Option<String>) -> Resu
             let url=format!("https://huggingface.co/Qwen/Qwen2.5-{}-Instruct-GGUF/resolve/main/{}",size,name);
             let status=Command::new("curl").args(["-fL","--retry","3","-C","-","--max-time","3600","-o"]).arg(&temp).arg(url).status().map_err(|e|e.to_string())?;
             if !status.success(){return Err("Download failed; retry to resume".into());}
-            std::fs::rename(temp,&file).map_err(|e|e.to_string())?;
+            let mut check=std::fs::File::open(&temp).map_err(|e|e.to_string())?; let mut magic=[0;4]; check.read_exact(&mut magic).map_err(|e|e.to_string())?;
+            if magic!=*b"GGUF" || check.metadata().map_err(|e|e.to_string())?.len()<100_000_000 {return Err("Downloaded file failed basic GGUF validation".into());}
+            std::fs::hard_link(&temp,&file).map_err(|e|e.to_string())?; let _=std::fs::remove_file(temp);
             return if valid(){Ok("Installed".into())}else{Err("Invalid GGUF".into())};
         }
         if action!="generate" || !valid(){return Err("Install a model first".into());}
@@ -70,15 +88,27 @@ async fn native_model(mode:String, action:String, prompt:Option<String>) -> Resu
         let _guard=GENERATE.try_lock().map_err(|_|"Generation already running")?;
         let prompt=prompt.ok_or("Missing prompt")?;
         if prompt.len()>12000{return Err("Prompt too large".into());}
-        let out=Command::new(root.join("desktop/native-build/bin/llama-cli")).arg("-m").arg(file).arg("-p").arg(prompt).args(["-n","192","-t","6","-c","4096","--temp","0.1","--no-display-prompt","-no-cnv"]).stdin(Stdio::null()).stderr(Stdio::inherit()).output().map_err(|e|e.to_string())?;
-        if !out.status.success(){return Err("Native generation failed".into());}
-        String::from_utf8(out.stdout).map_err(|e|e.to_string())
+        let id=request_id.ok_or("Missing request ID")?;
+        let start=std::time::Instant::now();
+        let mut child=Command::new(root.join("desktop/native-build/bin/llama-cli")).arg("-m").arg(file).arg("-p").arg(prompt).args(["-n","192","-t","6","-c","4096","--temp","0.1","--no-display-prompt","-no-cnv"]).stdin(Stdio::null()).stderr(Stdio::inherit()).stdout(Stdio::piped()).spawn().map_err(|e|e.to_string())?;
+        let mut stdout=child.stdout.take().ok_or("Missing stdout")?;
+        {let mut slot=NATIVE_CHILD.lock().map_err(|_|"Lock failed")?; *slot=Some((id.clone(),child));}
+        let mut bytes=Vec::new(); let mut buf=[0u8;1024];
+        loop {match stdout.read(&mut buf){Ok(0)=>break,Ok(n)=>{bytes.extend_from_slice(&buf[..n]);let _=window.emit("native-stream",(&id,String::from_utf8_lossy(&bytes).to_string()));},Err(_)=>break}}
+        let mut child=NATIVE_CHILD.lock().map_err(|_|"Lock failed")?.take().ok_or("Missing child")?.1;
+        let status=child.wait().map_err(|e|e.to_string())?;
+        if !status.success(){return Err("Generation stopped or failed".into());}
+        let _=window.emit("native-timing",(&id,start.elapsed().as_millis() as u64));
+        String::from_utf8(bytes).map_err(|e|e.to_string())
     }).await.map_err(|e|e.to_string())?
 }
+static NATIVE_CHILD:std::sync::Mutex<Option<(String,std::process::Child)>>=std::sync::Mutex::new(None);
+#[tauri::command]
+fn native_stop(request_id:String)->Result<(),String>{let mut slot=NATIVE_CHILD.lock().map_err(|_|"Lock failed")?;if let Some((id,child))=slot.as_mut(){if *id==request_id{child.kill().map_err(|e|e.to_string())?;}} Ok(())}
 fn main() { use tauri::{Manager, Emitter}; tauri::Builder::default().manage(Dropped::default()).on_window_event(|window,event| {
     if let tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) = event {
         let paths: Vec<_> = paths.iter().take(10).cloned().collect();
         if let Ok(mut allowed) = window.state::<Dropped>().0.lock() { *allowed = paths.clone(); }
         let _ = window.emit("documind-drop", paths);
     }
-}).invoke_handler(tauri::generate_handler![diagnostics,read_dropped,retrieve_local,native_model]).run(tauri::generate_context!()).expect("desktop startup failed"); }
+}).invoke_handler(tauri::generate_handler![diagnostics,read_dropped,retrieve_local,native_model,native_stop]).run(tauri::generate_context!()).expect("desktop startup failed"); }

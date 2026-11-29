@@ -5,6 +5,7 @@ os.environ['HF_HUB_OFFLINE']='1'
 os.environ['TRANSFORMERS_OFFLINE']='1'
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 def run(r):
+    from intelligence import route, coverage, fields
     from core.retrieval import index_documents
     from core.hybrid import retrieve
     from sentence_transformers import SentenceTransformer
@@ -22,7 +23,11 @@ def run(r):
     chunks,index,stats=index_documents(inputs,bool(r.get('ocr')),encoder)
     indexed=time.monotonic()
     hits,_=retrieve(q,q,chunks,index,encoder) if index is not None else ([],[])
-    return dict(stats=stats,passages=len(chunks),hits=[dict(name=c[0],page=c[1],text=c[2],similarity=s) for c,s in hits],index_ms=round((indexed-start)*1000),search_ms=round((time.monotonic()-indexed)*1000))
+    intent=route(q)
+    rows=[]
+    if intent in ("compare","summary","extract"):
+        hits,rows=coverage(chunks,[name for name,_ in inputs])
+    return dict(intent=intent,coverage=rows,fields=fields(hits) if intent=="extract" else [],stats=stats,passages=len(chunks),hits=[dict(name=c[0],page=c[1],text=c[2],similarity=s) for c,s in hits],index_ms=round((indexed-start)*1000),search_ms=round((time.monotonic()-indexed)*1000))
 if __name__=='__main__':
     try:
         raw=sys.stdin.buffer.read(72*1024**2+1)
