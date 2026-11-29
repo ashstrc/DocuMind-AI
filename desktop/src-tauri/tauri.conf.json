@@ -1,1 +1,29 @@
-{"productName":"DocuMind AI","version":"6.0.0","identifier":"ai.documind.desktop","build":{"beforeDevCommand":"npm run dev","devUrl":"http://127.0.0.1:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},"app":{"windows":[{"title":"DocuMind AI","width":1200,"height":780,"minWidth":760,"minHeight":540}],"security":{"csp":"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"}},"bundle":{"active":false}}
+{
+  "productName": "DocuMind AI",
+  "version": "6.1.0",
+  "identifier": "ai.documind.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "DocuMind AI",
+        "width": 1200,
+        "height": 780,
+        "minWidth": 760,
+        "minHeight": 540,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; worker-src 'self' blob:; img-src 'self' blob: data:"
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}
