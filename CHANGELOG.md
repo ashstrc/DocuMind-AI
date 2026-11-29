@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.8.0-beta — 2026-11-29
+
+- Standalone Android scanner, OCR, scoped retrieval, optional local AI, encrypted workspaces and model recovery diagnostics.
+- Published debug-signed ARM64 APK (81.48 MiB); documentation, browser and existing regression workflows passed.
+- Seven device vault functional checks passed before final beta; combined Android regression, model recovery and security review remain pending.
+
 ## V4.8.0 — 2026-11-28 (prerelease)
 
 - Standalone browser extension with PDF extraction, English OCR, BM25, persistent workspaces, WebGPU inference and response caching.
