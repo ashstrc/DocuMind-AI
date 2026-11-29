@@ -86,3 +86,35 @@ flowchart LR
  E --> F[WebLLM / WebGPU]
  F --> G[Answer and sources]
 ```
+
+## V5.8 standalone Android architecture
+
+```mermaid
+flowchart TD
+ A[Compose UI] --> B[PDFBox import / CameraX scanner]
+ B --> C[OpenCV correction / ML Kit OCR]
+ C --> D[Workspace document vault]
+ D --> E[In-memory BM25 index]
+ Q[Scoped question] --> E
+ E --> F{Answer mode}
+ F -->|Lite| G[Source excerpts]
+ F -->|Fast or Quality| H[Direct fact extraction or llama.cpp JNI]
+ H --> I[Reference validation]
+ I --> J[Answer and encrypted chat history]
+```
+
+| Source under android/app/src/main | Responsibility |
+|---|---|
+| java/com/documind/ai/MainActivity.kt | Compose shell, settings and app lock |
+| DocumentLibrary.kt / ScannerPanel.kt | PDF import, preview and camera scanning |
+| SmartScan.kt / CropEditor.kt / OcrLayout.kt | Image correction and OCR layout |
+| LiteSearch.kt / FactEngine.kt / EvidenceCheck.kt | Scoped BM25, direct facts and citation checks |
+| NativeEngine.kt / cpp/bridge.cpp | JNI and local llama.cpp inference |
+| DownloadModels.kt | Model acquisition, import and recovery diagnostics |
+| WorkspaceStore.kt / DocumentVault.kt / ChatVault.kt | Workspace paths and encrypted persistence |
+
+Android is independent of Python and browser services. Lite requires no model; Fast and Quality use separately acquired GGUF models. The vault uses Android Keystore-backed AES-GCM; temporary processing files and exports are outside its protection. Reference checks do not prove factual support. See [Android guide](android.md).
+
+## V6 desktop (proposed, not implemented)
+
+Linux-first standalone desktop shell, with Windows second and macOS deferred. Candidate stack: Tauri 2, React/TypeScript, Rust orchestration, bundled Python engine, SQLite, FAISS, Tesseract and llama.cpp. Packaging and process boundaries require prototyping. See [roadmap](roadmap.md).
