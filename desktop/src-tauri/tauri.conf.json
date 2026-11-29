@@ -1,6 +1,6 @@
 {
   "productName": "DocuMind AI",
-  "version": "6.2.0",
+  "version": "6.3.0",
   "identifier": "ai.documind.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",

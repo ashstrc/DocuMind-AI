@@ -631,7 +631,7 @@ dependencies = [
 
 [[package]]
 name = "documind-desktop"
-version = "6.2.0"
+version = "6.3.0"
 dependencies = [
  "serde",
  "tauri",
