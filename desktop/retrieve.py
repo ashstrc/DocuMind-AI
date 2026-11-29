@@ -26,7 +26,7 @@ def run(r):
     intent=route(q)
     rows=[]
     if intent in ("compare","summary","extract"):
-        hits,rows=coverage(chunks,[name for name,_ in inputs])
+        hits,rows=coverage(chunks,[name for name,_ in inputs],limit=12)
     return dict(intent=intent,coverage=rows,fields=fields(hits) if intent=="extract" else [],stats=stats,passages=len(chunks),hits=[dict(name=c[0],page=c[1],text=c[2],similarity=s) for c,s in hits],index_ms=round((indexed-start)*1000),search_ms=round((time.monotonic()-indexed)*1000))
 if __name__=='__main__':
     try:
