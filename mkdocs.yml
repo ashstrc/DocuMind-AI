@@ -72,6 +72,24 @@ nav:
           - V4.8 Release: development/browser/v4.8.md
           - V4.7 Engineering notes: development/v4.7-browser.md
           - V4.8 Engineering notes: development/v4.8-browser.md
-      - V5 Android: development/android-v5.md
+      - V5 Android:
+          - Overview: development/android-v5.md
+          - V5.0 Foundation: development/v5.0-android.md
+          - V5.1 PDF: development/v5.1-android.md
+          - V5.2 Camera: development/v5.2-android.md
+          - V5.3 OCR: development/v5.3-android.md
+          - Smart scanner: development/v5.3-smart-scanner.md
+          - Scanner improvements: development/v5.3-improvements.md
+          - Contour fix: development/v5.3-contour-fix.md
+          - Live feedback: development/v5.3-live-feedback.md
+          - Feedback repair: development/v5.3-feedback-repair.md
+          - V5.4 Retrieval: development/v5.4-android.md
+          - V5.5 Local AI: development/v5.5-android.md
+          - Inference optimization: development/v5.5-optimization.md
+          - Hybrid facts: development/v5.5-hybrid.md
+          - V5.6 Memory: development/v5.6-android.md
+          - Document vault: development/v5.6-document-vault.md
+          - V5.7 Regression: development/v5.7-regression.md
+          - V5.8 Release: development/v5.8-android-release.md
   - Roadmap: roadmap.md
   - Changelog: changelog.md
