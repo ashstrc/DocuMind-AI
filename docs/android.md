@@ -4,7 +4,7 @@ DocuMind AI is a standalone, local-first document assistant for Android. This be
 
 ## Installation
 
-Obtain `DocuMind-AI-Android-v5.8.0-beta.apk` directly from the developer or the project's GitHub releases once published. Compare its SHA-256 with the developer's checksum. Open the APK and allow installation from that trusted source if Android asks; revoke that permission afterward. This is a debug-signed testing build, not a Play Store release. Do not uninstall an existing copy merely to resolve a signature mismatch: uninstalling removes local data and keys.
+Download [the published APK](https://github.com/ashstrc/DocuMind-AI/releases/download/v5.8.0-beta/DocuMind-AI-Android-v5.8.0-beta.apk) (81.48 MiB) from the [beta release](https://github.com/ashstrc/DocuMind-AI/releases/tag/v5.8.0-beta). SHA-256: `40c2ae3103be6f994347ce4cf36901b77cb2278206ed9411d2041a9dad8a6100`. Open the APK and allow installation from that trusted source if Android asks; revoke that permission afterward. This is a debug-signed testing build, not a Play Store release. Do not uninstall an existing copy merely to resolve a signature mismatch: uninstalling removes local data and keys.
 
 ## Getting started
 
